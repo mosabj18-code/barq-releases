@@ -112,7 +112,7 @@
   (function () {
     var BASE = 'https://github.com/mosabj18-code/barq-releases/releases/latest/download/';
     var FILES = {
-      arm64: { file: 'barq-arm64.apk', label: 'تحميل برق لجوالك', hint: 'جوالك حديث (64-بت): نسخة أخف ≈ 68 م.ب.' },
+      arm64: { file: 'barq-arm64.apk', label: 'تحميل برق لجوالك', hint: 'جوالك حديث: نسخة أخف ≈ 68 م.ب. إن رفض الجوال تثبيتها، اختر «لست متأكداً» بالأسفل.' },
       armv7: { file: 'barq-armv7.apk', label: 'تحميل برق لجوالك', hint: 'جوالك من النوع الأقدم (32-بت): نسخة ≈ 61 م.ب.' },
       unknown: { file: 'barq.apk', label: 'تحميل برق', hint: 'لم نتعرف على نوع جوالك، فهذه النسخة تعمل على كل الجوالات (≈ 115 م.ب).' }
     };
@@ -133,13 +133,20 @@
       if (!/Android/i.test(ua)) return 'notAndroid';
       var p = (navigator.platform || '') + ' ' + ua;
       if (/aarch64|arm64/i.test(p)) return 'arm64';
-      // "armv8l" is a 32-bit browser on a 64-bit processor: the phone may still be 32-bit only.
+      // Fix (owner's phone was not recognised): most phone browsers are 32-bit builds, so they report
+      // "armv8l" even on 64-bit phones. An ARMv8 processor runs the 64-bit file on nearly every phone;
+      // the rare 32-bit-only system refuses it, and the hint points to the all-phones file.
+      if (/armv8/i.test(p)) return 'arm64';
       if (/armv7/i.test(p)) return 'armv7';
       return 'unknown';
     }
 
     var kind = fromText();
     show(kind);
+    // Add #info to the address to see what the browser reports (for troubleshooting).
+    if (location.hash === '#info') {
+      document.getElementById('detected').textContent += ' [' + (navigator.platform || '?') + ' | ' + navigator.userAgent + ']';
+    }
     if (kind === 'unknown' && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
       navigator.userAgentData.getHighEntropyValues(['bitness', 'architecture']).then(function (v) {
         if (v.architecture === 'arm' && v.bitness === '64') show('arm64');
