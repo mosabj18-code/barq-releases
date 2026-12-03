@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل برق</title>
+<meta name="description" content="برق: تحميل الفيديو والصوت على أندرويد. صفحة التحميل الرسمية.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='30 30 48 48'%3E%3Crect x='30' y='30' width='48' height='48' rx='12' fill='%23FF8A3D'/%3E%3Cg transform='translate(39 39) scale(1.25)'%3E%3Cpath fill='%231A1208' d='M13.2 2.4L4.6 13.1c-.4.5 0 1.2.6 1.2H11l-.9 6.7c-.1.7.8 1.1 1.2.5l8.3-10.6c.4-.5 0-1.2-.6-1.2h-5.8l.9-6.7c.1-.7-.5-1.1-.9-.6z'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  /* No external fonts, scripts or trackers: this page only reads config.json beside it. */
+  :root {
+    --bg: #121212; --surface: #1e1e1e; --surface2: #2a2a2a; --text: #f3f3f3; --muted: #b3b3b3;
+    --brand: #FF8A3D; --ink: #1A1208; --line: #333;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #fafafa; --surface: #ffffff; --surface2: #f1f1f1; --text: #1b1b1b; --muted: #5f5f5f; --line: #e3e3e3; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; line-height: 1.6;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 32px 16px 48px; }
+  .head { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 64px; height: 64px; flex: none; }
+  h1 { font-size: 28px; margin: 0; }
+  .tag { color: var(--muted); margin: 0; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-top: 24px; }
+  .big {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    min-height: 56px; border-radius: 16px; background: var(--brand); color: var(--ink);
+    font-size: 19px; font-weight: 700; text-decoration: none;
+  }
+  .big:active { transform: scale(.99); }
+  .hint { color: var(--muted); font-size: 14px; margin: 10px 0 0; text-align: center; }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  .choices { display: grid; gap: 10px; }
+  .choice {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px;
+    padding: 10px 14px; border-radius: 14px; background: var(--surface2); color: var(--text); text-decoration: none;
+  }
+  .choice small { color: var(--muted); }
+  .size { color: var(--muted); white-space: nowrap; }
+  ul { margin: 0; padding-inline-start: 20px; }
+  li { margin: 4px 0; }
+  ol { margin: 0; padding-inline-start: 20px; }
+  .note { border-inline-start: 4px solid var(--brand); padding: 10px 14px; background: var(--surface2); border-radius: 10px; }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 28px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <svg class="logo" viewBox="30 30 48 48" aria-hidden="true">
+      <rect x="30" y="30" width="48" height="48" rx="12" fill="#FF8A3D"/>
+      <g transform="translate(39 39) scale(1.25)"><path fill="#1A1208" d="M13.2 2.4L4.6 13.1c-.4.5 0 1.2.6 1.2H11l-.9 6.7c-.1.7.8 1.1 1.2.5l8.3-10.6c.4-.5 0-1.2-.6-1.2h-5.8l.9-6.7c.1-.7-.5-1.1-.9-.6z"/></g>
+    </svg>
+    <div>
+      <h1>برق</h1>
+      <p class="tag">احفظ ما يعجبك: فيديو وصوت من يوتيوب وتيك توك وإنستغرام وفيسبوك وأكثر</p>
+    </div>
+  </div>
+
+  <section class="card" id="main">
+    <a class="big" id="download" href="https://github.com/mosabj18-code/barq-releases/releases/latest/download/barq.apk">
+      <span id="label">تحميل برق</span>
+    </a>
+    <p class="hint" id="detected">نختار لك النسخة المناسبة لجوالك تلقائياً.</p>
+  </section>
+
+  <section class="card" id="notAndroid" hidden>
+    <div class="note">برق تطبيق لأجهزة أندرويد. افتح هذه الصفحة من جوال أندرويد لتحميله.</div>
+  </section>
+
+  <section class="card">
+    <h2>اختر النسخة بنفسك</h2>
+    <div class="choices">
+      <a class="choice" href="https://github.com/mosabj18-code/barq-releases/releases/latest/download/barq-arm64.apk">
+        <span>جوال حديث<br><small>أغلب الجوالات منذ 2017</small></span><span class="size">≈ 68 م.ب</span>
+      </a>
+      <a class="choice" href="https://github.com/mosabj18-code/barq-releases/releases/latest/download/barq-armv7.apk">
+        <span>جوال قديم<br><small>بعض الجوالات القديمة أو الاقتصادية</small></span><span class="size">≈ 61 م.ب</span>
+      </a>
+      <a class="choice" href="https://github.com/mosabj18-code/barq-releases/releases/latest/download/barq.apk">
+        <span>لست متأكداً<br><small>تعمل على كل الجوالات</small></span><span class="size">≈ 115 م.ب</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card" id="whatsNew" hidden>
+    <h2 id="version">الجديد</h2>
+    <ul id="notes"></ul>
+  </section>
+
+  <section class="card">
+    <h2>طريقة التثبيت</h2>
+    <ol>
+      <li>اضغط زر التحميل وانتظر انتهاء التنزيل.</li>
+      <li>افتح الملف من الإشعار أو من «التنزيلات».</li>
+      <li>أول مرة فقط: اسمح بالتثبيت من هذا المصدر عندما يطلب الجوال ذلك.</li>
+      <li>بعدها تصلك التحديثات من داخل التطبيق.</li>
+    </ol>
+  </section>
+
+  <footer>بلا إعلانات ولا تتبّع · إعداد: أ. مصعب جاد الله</footer>
+</main>
+
+<script>
+  // Which file suits this phone. Only the browser's own information is read; nothing is sent anywhere.
+  (function () {
+    var BASE = 'https://github.com/mosabj18-code/barq-releases/releases/latest/download/';
+    var FILES = {
+      arm64: { file: 'barq-arm64.apk', label: 'تحميل برق لجوالك', hint: 'جوالك حديث (64-بت): نسخة أخف ≈ 68 م.ب.' },
+      armv7: { file: 'barq-armv7.apk', label: 'تحميل برق لجوالك', hint: 'جوالك من النوع الأقدم (32-بت): نسخة ≈ 61 م.ب.' },
+      unknown: { file: 'barq.apk', label: 'تحميل برق', hint: 'لم نتعرف على نوع جوالك، فهذه النسخة تعمل على كل الجوالات (≈ 115 م.ب).' }
+    };
+
+    function show(kind) {
+      if (kind === 'notAndroid') {
+        document.getElementById('notAndroid').hidden = false;
+        kind = 'unknown';
+      }
+      var f = FILES[kind];
+      document.getElementById('download').href = BASE + f.file;
+      document.getElementById('label').textContent = f.label;
+      document.getElementById('detected').textContent = f.hint;
+    }
+
+    function fromText() {
+      var ua = navigator.userAgent || '';
+      if (!/Android/i.test(ua)) return 'notAndroid';
+      var p = (navigator.platform || '') + ' ' + ua;
+      if (/aarch64|arm64/i.test(p)) return 'arm64';
+      // "armv8l" is a 32-bit browser on a 64-bit processor: the phone may still be 32-bit only.
+      if (/armv7/i.test(p)) return 'armv7';
+      return 'unknown';
+    }
+
+    var kind = fromText();
+    show(kind);
+    if (kind === 'unknown' && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(['bitness', 'architecture']).then(function (v) {
+        if (v.architecture === 'arm' && v.bitness === '64') show('arm64');
+      }).catch(function () {});
+    }
+
+    // The newest version's features, from the same file the app reads.
+    fetch('config.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
+      var app = c && c.latestApp;
+      if (!app || !app.notes || !app.notes.length) return;
+      document.getElementById('version').textContent = 'الجديد في برق ' + app.versionName;
+      var list = document.getElementById('notes');
+      app.notes.forEach(function (n) {
+        var li = document.createElement('li');
+        li.textContent = n; // Text only, never markup.
+        list.appendChild(li);
+      });
+      document.getElementById('whatsNew').hidden = false;
+    }).catch(function () {});
+  })();
+</script>
+</body>
+</html>
